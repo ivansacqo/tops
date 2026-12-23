@@ -52,3 +52,8 @@ export const saveMatch = (match: Match) => set(KEY, match)
 export const clearMatch = () => del(KEY)
 
 export type Chosen = { [G in GameId]: { game: G; config: Configs[G] } }[GameId]
+
+export type Finished = Match & { finishedAt: number }
+/** Finished matches, newest first. */
+export const loadHistory = async () => (await get<Finished[]>('history')) ?? []
+export const saveHistory = (history: Finished[]) => set('history', history)

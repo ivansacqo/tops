@@ -1,4 +1,4 @@
-import { Cancel01Icon, PaintBoardIcon } from '@hugeicons/core-free-icons'
+import { Cancel01Icon, ChartHistogramIcon, PaintBoardIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { useState, type ReactNode } from 'react'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
@@ -11,10 +11,11 @@ import { SETTINGS } from './settings'
 
 const GAMES = Object.keys(DEFAULT_CONFIGS) as GameId[]
 
-export function SetupScreen({ initial, club, players, onStart, onResume, onClub }: {
+export function SetupScreen({ initial, club, players, onStart, onResume, onClub, onHistory }: {
   club: Club
   players: string[]
   onClub: () => void
+  onHistory: () => void
   initial?: Chosen & { names: string[] }
   onStart: (chosen: Chosen, names: string[]) => void
   onResume?: () => void
@@ -42,6 +43,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
       <header className="flex min-w-0 items-center gap-3 pl-2">
         {club.logo && <img src={club.logo} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />}
         <h1 className="min-w-0 flex-1 truncate py-2 font-score text-4xl leading-none font-bold">{club.name || 'Tops'}</h1>
+        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.history} onClick={onHistory} icon={<HugeiconsIcon icon={ChartHistogramIcon} />} />
         <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.clubAndLook} onClick={onClub} icon={<HugeiconsIcon icon={PaintBoardIcon} />} />
       </header>
       <div className="relative grid min-h-0 content-start gap-3 overflow-y-auto landscape:col-span-2 landscape:row-start-2 landscape:grid-cols-2">
