@@ -24,8 +24,9 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
   const [names, setNames] = useState(initial?.names ?? ['', ''])
   const { x01 } = configs
   const valid = game !== 'x01' || (Number.isInteger(x01.start) && x01.start >= 101 && x01.start <= 1001)
+  const alone = game === 'killer' && names.length < 2
   // The game and its settings share the key, which TypeScript cannot follow through the lookup.
-  const Settings = SETTINGS[game] as (props: { config: Configs[GameId]; set: (change: Partial<Configs[GameId]>) => void }) => ReactNode
+  const Settings = SETTINGS[game] as (props: { config: Configs[GameId]; names: string[]; set: (change: Partial<Configs[GameId]>) => void }) => ReactNode
   const finalNames = names.map((name, i) => name.trim() || t.defaultPlayer(i + 1))
   const clash = new Set(finalNames.map((name) => name.toLocaleLowerCase('hr'))).size < finalNames.length
   const spare = players.filter((name) => !names.some((used) => used.trim() === name))
@@ -36,7 +37,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
 
   return (
     <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[minmax(0,1fr)_auto] landscape:grid-rows-[auto_minmax(0,1fr)]"
-      onSubmit={(event) => { event.preventDefault(); if (valid && !clash) onStart({ game, config: configs[game] } as Chosen, finalNames) }}>
+      onSubmit={(event) => { event.preventDefault(); if (valid && !clash && !alone) onStart({ game, config: configs[game] } as Chosen, finalNames) }}>
       <Backdrop club={club} />
       <header className="flex min-w-0 items-center gap-3 pl-2">
         {club.logo && <img src={club.logo} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />}
@@ -51,7 +52,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
                 className={`pressable h-11 rounded-lg px-3.5 text-lg font-bold ${game === id ? 'bg-accent text-accent-ink' : 'bg-key'}`}>{id === 'x01' ? gameName(x01.start, x01.in, x01.out) : t.games[id]}</button>
             ))}
           </div>
-          <Settings config={configs[game]} set={(change) => setConfigs({ ...configs, [game]: { ...configs[game], ...change } })} />
+          <Settings names={finalNames} config={configs[game]} set={(change) => setConfigs({ ...configs, [game]: { ...configs[game], ...change } })} />
         </section>
         <section className="flex flex-col gap-2 self-start rounded-xl bg-panel p-4">
           <h2 className="text-lg font-medium">{t.players}</h2>
@@ -65,6 +66,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
               )}
             </div>
           ))}
+          {alone && <p role="alert" className="text-base font-semibold">{t.needTwo}</p>}
           {clash && <p role="alert" className="text-base font-semibold">{t.sameName}</p>}
           {spare.length > 0 && (names.length < 8 || names.some((name) => !name.trim())) && (
             <div className="flex flex-wrap gap-2 py-1" role="group" aria-label={t.savedPlayers}>
@@ -76,7 +78,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
       </div>
       <div className="flex flex-wrap justify-end gap-2 landscape:col-start-2 landscape:row-start-1">
         {onResume && <GlassButton size="lg" material="tinted" className="flex-1 bg-panel text-ink landscape:flex-none" onClick={onResume}>{t.resume}</GlassButton>}
-        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none" disabled={!valid || clash}>{t.play}</GlassButton>
+        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none" disabled={!valid || clash || alone}>{t.play}</GlassButton>
       </div>
     </form>
   )

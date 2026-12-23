@@ -1,5 +1,10 @@
 import { del, get, set } from 'idb-keyval'
+import type { Bobs27Config } from '@/engine/bobs27'
+import type { C121Config } from '@/engine/c121'
+import type { ClockConfig } from '@/engine/clock'
 import type { CricketConfig } from '@/engine/cricket'
+import { randomNumbers, type KillerConfig } from '@/engine/killer'
+import type { ShanghaiConfig } from '@/engine/shanghai'
 import type { Dart } from '@/engine/types'
 import { DEFAULT_X01, type Visit, type X01Config } from '@/engine/x01'
 
@@ -7,12 +12,22 @@ import { DEFAULT_X01, type Visit, type X01Config } from '@/engine/x01'
 export interface Configs {
   x01: X01Config
   cricket: CricketConfig
+  clock: ClockConfig
+  shanghai: ShanghaiConfig
+  killer: KillerConfig
+  bobs27: Bobs27Config
+  c121: C121Config
 }
 export type GameId = keyof Configs
 export type DartsGameId = Exclude<GameId, 'x01'>
 export const DEFAULT_CONFIGS: Configs = {
   x01: DEFAULT_X01,
   cricket: { variant: 'standard', legs: 2 },
+  clock: { hit: 'any', legs: 1 },
+  shanghai: { rounds: 7, legs: 1 },
+  killer: { lives: 3, hit: 'double', numbers: randomNumbers(8), legs: 1 },
+  bobs27: { legs: 1 },
+  c121: { attempts: 10, miss: 'back', legs: 1 },
 }
 
 interface Base {

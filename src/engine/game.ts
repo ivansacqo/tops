@@ -36,6 +36,10 @@ export interface GameState<P extends Seat> extends Leg<P> {
   tally: { darts: number; hits: number }[]
 }
 
+/** Whether the turn being played is the last of its round. */
+export const roundEnds = <P extends Seat>({ turns, current }: Leg<P>, players: P[]) =>
+  players.every((player, i) => i === current || player.out || turns[i] > turns[current])
+
 const fresh = <C extends { legs: number }, P extends Seat>(game: Game<C, P>, config: C, count: number, starter: number) => ({
   players: game.deal(config, count), current: starter, starter,
   turns: Array<number>(count).fill(0), last: Array<Dart[] | null>(count).fill(null),
@@ -52,8 +56,9 @@ export function applyTurn<C extends { legs: number }, P extends Seat>(game: Game
   if (state.winner !== null) return state
   const { current } = state
   const count = state.players.length
-  const { players, hits, over, stay, winner } = game.play(state, darts, config, true)
-  const thrown = over || winner === current ? darts.length : 3
+  const { players, hits, stay, winner } = game.play(state, darts, config, true)
+  const cut = game.play(state, darts, config, false)
+  const thrown = cut.over || cut.winner !== undefined ? darts.length : 3
   const tally = state.tally.map((sum, i) => (i === current ? { darts: sum.darts + thrown, hits: sum.hits + hits } : sum))
   const last = state.last.map((turn, i) => (i === current ? darts : turn))
   const turns = state.turns.map((turn, i) => (i === current && !stay ? turn + 1 : turn))

@@ -78,10 +78,15 @@ export function DartPad({ canUndo, onDart, onUndo }: { canUndo: boolean; onDart:
 
 /** Keys for just the fields that matter in the game being played. */
 export function GamePad({ columns, keys, canUndo, onDart, onNext, onUndo }: { columns: number; keys: PadKey[]; canUndo: boolean; onDart: (dart: Dart) => void; onNext: () => void; onUndo: () => void }) {
+  const size = keys.length <= 3 ? 'text-[clamp(3rem,18vmin,7rem)]' : keys.length <= 8 ? 'text-[clamp(1.75rem,9vmin,4rem)]' : ''
   return (
     <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_minmax(0,18%)] gap-1.5">
       <div className="grid min-h-0 auto-rows-[minmax(0,1fr)] gap-1.5" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
-        {keys.map(({ label, dart, tall }) => <Key key={label} style={tall ? { gridRow: `span ${tall}` } : undefined} onClick={() => onDart(dart)}>{label}</Key>)}
+        {keys.map(({ label, sub, dart, tall, off }) => (
+          <Key key={label} disabled={off} className={size} style={tall ? { gridRow: `span ${tall}` } : undefined} onClick={() => onDart(dart)}>
+            <span className={`flex max-w-full items-center justify-center px-1 ${keys.length > 4 ? 'gap-x-3' : 'flex-col gap-1'}`}>{label}{sub && <span className="max-w-full min-w-0 truncate font-sans text-base leading-tight font-semibold">{sub}</span>}</span>
+          </Key>
+        ))}
       </div>
       <div className="grid min-h-0 grid-cols-[1fr_2fr_2fr] gap-1.5">
         <Key tone="soft" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}><HugeiconsIcon icon={ArrowTurnBackwardIcon} /></Key>

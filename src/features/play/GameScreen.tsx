@@ -2,7 +2,7 @@ import { live, replayGame, type Seat } from '@/engine/game'
 import type { Dart } from '@/engine/types'
 import type { GameMatch } from '@/storage/match'
 import { t } from '@/strings'
-import { GamePad } from './Pads'
+import { DartPad, GamePad } from './Pads'
 import { PlayHeader } from './PlayHeader'
 import { ResultDialog } from './ResultDialog'
 import { useWakeLock } from './useWakeLock'
@@ -39,15 +39,19 @@ export function GameScreen({ match, logo, onChange, onLeave, onFinish }: Props) 
   }
 
   const { winner } = state
+  const pad = view.pad(shown)
+  const canUndo = visits.length + draft.length > 0
   return (
     <main className="safe-area grid h-dvh grid-rows-[auto_minmax(0,1fr)_minmax(0,1fr)] gap-2 landscape:grid-cols-[minmax(0,1.35fr)_minmax(19rem,1fr)] landscape:grid-rows-[auto_minmax(0,1fr)]">
-      <PlayHeader title={view.title(config)} logo={logo} onLeave={onLeave} />
+      <PlayHeader title={view.title(shown)} logo={logo} onLeave={onLeave} />
       <view.Board {...shown} />
       <div className="grid min-h-0 landscape:col-start-2 landscape:row-start-2">
-        <GamePad {...view.pad(shown)} canUndo={visits.length + draft.length > 0} onDart={throwDart} onNext={() => commit(draft)} onUndo={undo} />
+        {pad === 'board'
+          ? <DartPad canUndo={canUndo} onDart={throwDart} onUndo={undo} />
+          : <GamePad {...pad} canUndo={canUndo} onDart={throwDart} onNext={() => commit(draft)} onUndo={undo} />}
       </div>
       <ResultDialog open={winner !== null} names={names} rows={view.rows(state, config)} onFix={undo} onFinish={onFinish}
-        title={typeof winner === 'number' ? t.wins(names[winner]) : t.draw} />
+        title={names.length === 1 ? t.finished : typeof winner === 'number' ? t.wins(names[winner]) : t.draw} />
     </main>
   )
 }
