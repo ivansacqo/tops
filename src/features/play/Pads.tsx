@@ -22,11 +22,11 @@ function Key({ className = '', tone = 'key', ...rest }: ButtonHTMLAttributes<HTM
   )
 }
 
-interface TotalPadProps { typed: string; canUndo: boolean; onType: (typed: string) => void; onTotal: (total: number) => void; onBust: () => void; onUndo: () => void }
+interface TotalPadProps { typed: string; /** What the typed total would leave. */ left: number | null; canUndo: boolean; onType: (typed: string) => void; onTotal: (total: number) => void; onBust: () => void; onUndo: () => void }
 
-export function TotalPad({ typed, canUndo, onType, onTotal, onBust, onUndo }: TotalPadProps) {
+export function TotalPad({ typed, left, canUndo, onType, onTotal, onBust, onUndo }: TotalPadProps) {
   const digit = (n: number) => (
-    <Key key={n} className="text-[2.25rem]" onClick={() => typed.length < 3 && onType(String(Number(typed + n)))}>{n}</Key>
+    <Key key={n} className="text-[2.75rem]" onClick={() => typed.length < 3 && onType(String(Number(typed + n)))}>{n}</Key>
   )
   const quick = (n: number) => <Key key={`q${n}`} tone="soft" onClick={() => onTotal(n)}>{n}</Key>
   return (
@@ -39,7 +39,14 @@ export function TotalPad({ typed, canUndo, onType, onTotal, onBust, onUndo }: To
         : <Key tone="soft" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}><HugeiconsIcon icon={ArrowTurnBackwardIcon} /></Key>}
       <Key tone="soft" onClick={onBust}>{t.bust}</Key>
       {digit(0)}
-      <Key tone="main" className="col-span-2" disabled={!typed} onClick={() => onTotal(Number(typed))}>{t.confirm}</Key>
+      <Key tone="main" className="col-span-2" disabled={!typed} onClick={() => onTotal(Number(typed))}>
+        {typed ? (
+          <span className="flex flex-col items-center gap-1">
+            <span className="text-[2.5rem] leading-[0.8]"><span className="sr-only">{t.confirm} </span>{typed}</span>
+            {left !== null && <span className="font-sans text-sm leading-none font-semibold">{t.left(left)}</span>}
+          </span>
+        ) : t.confirm}
+      </Key>
     </div>
   )
 }

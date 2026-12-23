@@ -5,11 +5,10 @@ import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogFooter, GlassDialogTitle } from '@/components/liquid-glass/glass-dialog'
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 import { suggestCheckout } from '@/engine/checkout'
-import { dartLabel, type Dart } from '@/engine/types'
+import type { Dart } from '@/engine/types'
 import { average, checkTotal, playDarts, replay, type Visit } from '@/engine/x01'
 import type { Match } from '@/storage/match'
 import { t } from '@/strings'
-import { Board } from './Board'
 import { DartPad, TotalPad } from './Pads'
 import { Scores } from './Scores'
 import { useWakeLock } from './useWakeLock'
@@ -60,7 +59,7 @@ export function MatchScreen({ match, onChange, onLeave, onFinish }: Props) {
 
   const hint = !turn.opened && !route ? t.needsOpening(config.in) : ''
   return (
-    <main className="safe-area grid h-dvh grid-rows-[auto_minmax(0,1.15fr)_minmax(4.5rem,0.6fr)_minmax(13.5rem,1.35fr)] gap-2 landscape:grid-cols-[minmax(0,1.35fr)_minmax(19rem,1fr)] landscape:grid-rows-[auto_minmax(0,1.5fr)_minmax(5rem,1fr)]">
+    <main className="safe-area grid h-dvh grid-rows-[auto_minmax(0,1fr)_minmax(0,1.3fr)] gap-2 landscape:grid-cols-[minmax(0,1.35fr)_minmax(19rem,1fr)] landscape:grid-rows-[auto_minmax(0,1fr)]">
       <header className="flex items-center justify-between gap-2 landscape:col-span-2">
         <GlassButton material="tinted" className="w-10 bg-panel !px-0 text-ink" aria-label={t.leave} onClick={onLeave} icon={<HugeiconsIcon icon={ArrowLeft01Icon} />} />
         <h1 className="truncate font-score text-2xl font-bold">
@@ -71,33 +70,11 @@ export function MatchScreen({ match, onChange, onLeave, onFinish }: Props) {
           options={[{ value: 'total', label: t.byTotal }, { value: 'darts', label: t.byDart }]} />
       </header>
 
-      <Scores state={state} names={names} config={config} live={turn.remaining} />
+      <Scores state={state} names={names} config={config} live={turn.remaining} draft={draft} route={route} notice={notice || hint} showSlots={entry === 'darts'} />
 
-      <section className="flex min-h-0 items-stretch gap-3 overflow-hidden rounded-xl bg-panel p-2">
-        <Board route={route} className="aspect-square h-full shrink-0" />
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-          {entry === 'darts' ? (
-            <p className="flex gap-1.5 font-score text-3xl leading-none font-bold">
-              {[0, 1, 2].map((slot) => (
-                <span key={slot} className={`grid h-9 min-w-0 flex-1 place-items-center rounded-md ${draft[slot] ? 'bg-ink text-page' : 'bg-page'}`}>{draft[slot] ? dartLabel(draft[slot]) : ''}</span>
-              ))}
-            </p>
-          ) : (
-            <p className="flex items-baseline gap-2">
-              {typed ? <span className="font-score text-4xl leading-none font-bold tabular-nums">{typed}</span> : <span className="truncate text-lg font-medium">{t.throwing(names[state.current])}</span>}
-              {preview !== null && <span className="text-lg font-medium">{t.left(preview)}</span>}
-            </p>
-          )}
-          <p role="status" className="min-h-6 text-base leading-tight font-semibold text-balance">
-            {notice || hint || (route && <span className="font-score text-3xl leading-none font-bold tracking-wide">{route.map(dartLabel).join('  ')}</span>)
-              || (turn.remaining <= 170 && !over ? t.noFinishNow : '')}
-          </p>
-        </div>
-      </section>
-
-      <div className="grid min-h-0 landscape:col-start-2 landscape:row-span-2 landscape:row-start-2">
+      <div className="grid min-h-0 landscape:col-start-2 landscape:row-start-2">
         {entry === 'total'
-          ? <TotalPad typed={typed} canUndo={visits.length > 0} onType={type} onTotal={enterTotal} onBust={() => commit({ kind: 'bust' })} onUndo={undo} />
+          ? <TotalPad typed={typed} left={preview} canUndo={visits.length > 0} onType={type} onTotal={enterTotal} onBust={() => commit({ kind: 'bust' })} onUndo={undo} />
           : <DartPad canUndo={visits.length + draft.length > 0} onDart={throwDart} onUndo={undo} />}
       </div>
 
