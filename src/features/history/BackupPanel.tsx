@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react'
-import { saveFile } from '@/platform'
+import { BACKUP_FILES, saveFile } from '@/platform'
 import { readBackup, writeBackup, type Backup } from '@/storage/backup'
 import type { Club } from '@/storage/club'
 import type { Finished } from '@/storage/match'
@@ -34,7 +34,7 @@ export function BackupPanel({ club, players, history, onRestore }: { club: Club;
     <section className="flex max-w-xl flex-col gap-4 rounded-xl bg-panel p-4">
       <p className="text-lg leading-snug text-pretty">{t.backupAbout}</p>
       <button type="button" onClick={save} className={`${button} bg-accent text-accent-ink`}>{t.saveBackup}</button>
-      <label className={`${button} bg-key`}>{t.openBackup}<input type="file" accept=".json,application/json" onChange={pick} className="sr-only" /></label>
+      <label className={`${button} bg-key`}>{t.openBackup}<input type="file" accept={BACKUP_FILES} onChange={pick} className="sr-only" /></label>
       {waiting && (
         <div className="flex flex-col gap-3 rounded-lg bg-page p-4">
           <p className="text-lg leading-snug">{t.restoreAbout(waiting.club?.name || 'Tops', waiting.matches.length)}</p>

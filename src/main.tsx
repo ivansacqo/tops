@@ -4,7 +4,7 @@ import { App } from './App'
 import './index.css'
 import { DEFAULT_CLUB, loadClub, loadPlayers } from './storage/club'
 import { loadHistory, loadMatch } from './storage/match'
-import { applyTheme } from './theme/themes'
+import { applyTheme } from './theme/apply'
 
 // Without storage, as in some private windows, the app still works; it just forgets.
 const [club, players, match, history] = await Promise.all([

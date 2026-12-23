@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The double 20 and its bed, read as a T. The same drawing as public/icon.svg, inside the safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="840" android:viewportHeight="840">
+    <group android:translateX="420" android:translateY="664">
+        <path android:fillColor="#D8362F" android:pathData="M-184,-368A411,411 0,0 1,184 -368L150,-300A335,335 0,0 0,-150 -300Z" />
+        <path android:fillColor="#F4EAD0" android:pathData="M-59,-304A310,310 0,0 1,59 -304L19,-98A100,100 0,0 0,-19 -98Z" />
+    </group>
+</vector>

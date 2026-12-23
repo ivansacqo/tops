@@ -6,3 +6,5 @@ dist
 keystore.properties
 .claude/
 dist-android
+.firebase
+*.apk

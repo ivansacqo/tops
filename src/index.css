@@ -44,10 +44,10 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 }
 
-/* Insets keep controls clear of the camera cut-out and the gesture bar. */
+/* Insets keep controls clear of the camera cut-out and the gesture bar. The Android app sets the variables. */
 @utility safe-area {
-  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
-    max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  padding: max(0.5rem, var(--safe-area-inset-top, env(safe-area-inset-top))) max(0.5rem, var(--safe-area-inset-right, env(safe-area-inset-right)))
+    max(0.5rem, var(--safe-area-inset-bottom, env(safe-area-inset-bottom))) max(0.5rem, var(--safe-area-inset-left, env(safe-area-inset-left)));
 }
 /* A pressed key gets lighter on a dark theme and darker on a light one. */
 @utility pressable {

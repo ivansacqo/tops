@@ -1,14 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ClubScreen } from '@/features/club/ClubScreen'
 import { GameScreen } from '@/features/play/GameScreen'
 import { MatchScreen } from '@/features/play/MatchScreen'
 import { SetupScreen } from '@/features/setup/SetupScreen'
 import { HistoryScreen } from '@/features/history/HistoryScreen'
 import { mergeHistory } from '@/storage/backup'
+import { onBackButton } from '@/platform'
 import { DEFAULT_CLUB, saveClub, savePlayers, type Club } from '@/storage/club'
 import { clearMatch, saveHistory, saveMatch, type Finished, type Match } from '@/storage/match'
 import { t } from '@/strings'
-import { applyTheme } from '@/theme/themes'
+import { applyTheme } from '@/theme/apply'
 
 export interface Saved { club?: Club; players: string[]; match?: Match; history: Finished[] }
 
@@ -38,6 +39,8 @@ export function App({ saved }: { saved: Saved }) {
     setMatch(next)
     void saveMatch(next)
   }
+
+  useEffect(() => onBackButton(screen === 'first' || screen === 'setup' ? null : () => (screen === 'club' ? keepClub(club) : setScreen('setup'))))
 
   if (screen === 'match' && match) {
     const common = {

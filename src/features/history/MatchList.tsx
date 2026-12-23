@@ -18,7 +18,7 @@ function Item({ match, onOpen }: { match: Finished; onOpen: () => void }) {
       </span>
       <span className="flex flex-wrap gap-x-4 gap-y-1 text-base">
         {match.names.map((name, i) => (
-          <span key={i} className={i === winner && match.names.length > 1 ? 'rounded-md bg-accent px-2 font-bold text-accent-ink' : ''}>{name} <span className="font-bold tabular-nums">{rows[0][1](i)}</span></span>
+          <span key={i} className={i === winner && match.names.length > 1 ? 'rounded-md bg-accent px-2 font-bold text-accent-ink' : ''}>{name}: <span className="font-bold tabular-nums">{rows[0][1](i)}</span></span>
         ))}
       </span>
     </button>
