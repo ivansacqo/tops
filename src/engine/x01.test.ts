@@ -1,14 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { minDartsToFinish, possibleTotals, suggestCheckout } from './checkout'
-import { dartLabel, dartValue, satisfies, type Dart, type Multiplier, type Rule } from './types'
+import { d, ds } from './testing'
+import { dartLabel, dartValue, satisfies, type Rule } from './types'
 import { average, checkTotal, playDarts, replay, type Visit, type X01Config } from './x01'
 
-const d = (text: string): Dart => {
-  if (text === 'Bull') return { segment: 25, multiplier: 2 }
-  const multiplier = ({ D: 2, T: 3 }[text[0]] ?? 1) as Multiplier
-  return { segment: Number(text.replace(/[DT]/, '')), multiplier }
-}
-const ds = (text: string) => text.split(' ').map(d)
 const config = (over: Partial<X01Config> = {}): X01Config => ({ start: 501, in: 'single', out: 'double', legs: 2, sets: 1, ...over })
 const total = (value: number, closedWith?: number): Visit => ({ kind: 'total', total: value, closedWith })
 const route = (score: number, out: Rule = 'double', darts = 3) => suggestCheckout(score, out, darts)?.map(dartLabel).join(' ') ?? null

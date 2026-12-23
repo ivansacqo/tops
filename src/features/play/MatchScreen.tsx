@@ -1,19 +1,19 @@
-import { ArrowLeft01Icon } from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
 import { useState } from 'react'
-import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogFooter, GlassDialogTitle } from '@/components/liquid-glass/glass-dialog'
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 import { suggestCheckout } from '@/engine/checkout'
 import type { Dart } from '@/engine/types'
-import { average, checkTotal, playDarts, replay, type Visit } from '@/engine/x01'
-import type { Match } from '@/storage/match'
+import { checkTotal, playDarts, replay, type Visit } from '@/engine/x01'
+import type { X01Match } from '@/storage/match'
 import { gameName, t } from '@/strings'
 import { DartPad, TotalPad } from './Pads'
+import { PlayHeader } from './PlayHeader'
+import { ResultDialog } from './ResultDialog'
 import { Scores } from './Scores'
 import { useWakeLock } from './useWakeLock'
+import { x01Rows } from './x01Rows'
 
-interface Props { match: Match; logo?: string; onChange: (match: Match) => void; onLeave: () => void; onFinish: () => void }
+interface Props { match: X01Match; logo?: string; onChange: (match: X01Match) => void; onLeave: () => void; onFinish: () => void }
 
 export function MatchScreen({ match, logo, onChange, onLeave, onFinish }: Props) {
   const { config, names, visits, draft, entry } = match
@@ -60,16 +60,11 @@ export function MatchScreen({ match, logo, onChange, onLeave, onFinish }: Props)
   const hint = !turn.opened && !route ? t.needsOpening(config.in) : ''
   return (
     <main className="safe-area grid h-dvh grid-rows-[auto_minmax(0,1fr)_minmax(0,1.3fr)] gap-2 landscape:grid-cols-[minmax(0,1.35fr)_minmax(19rem,1fr)] landscape:grid-rows-[auto_minmax(0,1fr)]">
-      <header className="flex items-center justify-between gap-2 landscape:col-span-2">
-        <GlassButton material="tinted" className="w-10 bg-panel !px-0 text-ink" aria-label={t.leave} onClick={onLeave} icon={<HugeiconsIcon icon={ArrowLeft01Icon} />} />
-        <h1 className="flex min-w-0 items-center gap-2 font-score text-2xl font-bold whitespace-nowrap">
-          {logo && <img src={logo} alt="" className="size-10 shrink-0 object-contain" />}
-          {gameName(config.start, config.in, config.out)}
-        </h1>
+      <PlayHeader title={gameName(config.start, config.in, config.out)} logo={logo} onLeave={onLeave}>
         <GlassTabs aria-label={t.entry} value={entry} onValueChange={(value) => { type(''); onChange({ ...match, entry: value, draft: [] }) }}
           highlightClassName="bg-ink/25"
           options={[{ value: 'total', label: t.byTotal }, { value: 'darts', label: t.byDart }]} />
-      </header>
+      </PlayHeader>
 
       <Scores state={state} names={names} config={config} live={turn.remaining} draft={draft} route={route} notice={notice || hint} showSlots={entry === 'darts'} />
 
@@ -94,30 +89,7 @@ export function MatchScreen({ match, logo, onChange, onLeave, onFinish }: Props)
         </GlassDialogContent>
       </GlassDialog>
 
-      <GlassDialog open={over} dismissible={false}>
-        <GlassDialogContent>
-          <GlassDialogTitle>{t.wins(names[state.winner ?? 0])}</GlassDialogTitle>
-          <table className="w-full text-left text-base tabular-nums">
-            <thead><tr><td />{names.map((name, i) => <th key={i} className="max-w-20 truncate py-1 pl-2 text-right font-bold">{name}</th>)}</tr></thead>
-            <tbody>
-              {([
-                [config.sets > 1 ? t.setsShort : t.legsShort, (p) => (config.sets > 1 ? p.sets : p.legs)],
-                [t.average, (p) => average(p.stats.points, p.stats.darts).toFixed(1)],
-                [t.first9, (p) => average(p.stats.first9Points, p.stats.first9Darts).toFixed(1)],
-                ['180', (p) => p.stats.tons[180]],
-                [t.highFinish, (p) => p.stats.highFinish || '–'],
-                [t.bestLeg, (p) => p.stats.bestLeg ?? '–'],
-              ] as [string, (p: typeof player) => string | number][]).map(([label, value]) => (
-                <tr key={label}><th scope="row" className="py-1 font-medium">{label}</th>{state.players.map((p, i) => <td key={i} className="pl-2 text-right font-bold">{value(p)}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-          <GlassDialogFooter>
-            <GlassDialogClose onClick={undo}>{t.fix}</GlassDialogClose>
-            <GlassDialogClose variant="solid" className="!bg-accent !text-accent-ink" onClick={onFinish}>{t.newMatch}</GlassDialogClose>
-          </GlassDialogFooter>
-        </GlassDialogContent>
-      </GlassDialog>
+      <ResultDialog open={over} title={t.wins(names[state.winner ?? 0])} names={names} rows={x01Rows(state, config)} onFix={undo} onFinish={onFinish} />
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ClubScreen } from '@/features/club/ClubScreen'
+import { GameScreen } from '@/features/play/GameScreen'
 import { MatchScreen } from '@/features/play/MatchScreen'
 import { SetupScreen } from '@/features/setup/SetupScreen'
 import { DEFAULT_CLUB, saveClub, savePlayers, type Club } from '@/storage/club'
@@ -32,8 +33,11 @@ export function App({ saved }: { saved: Saved }) {
   }
 
   if (screen === 'match' && match) {
-    return <MatchScreen match={match} logo={club.logo} onChange={change} onLeave={() => setScreen('setup')}
-      onFinish={() => { void clearMatch(); setMatch({ ...match, visits: [], draft: [] }); setScreen('setup') }} />
+    const common = {
+      logo: club.logo, onChange: change, onLeave: () => setScreen('setup'),
+      onFinish: () => { void clearMatch(); setMatch({ ...match, visits: [], draft: [] }); setScreen('setup') },
+    }
+    return match.game === 'x01' ? <MatchScreen match={match} {...common} /> : <GameScreen match={match} {...common} />
   }
   if (screen === 'first' || screen === 'club') {
     // Skipping also counts as done, so the welcome shows once. It keeps the settings as they were.
@@ -42,10 +46,10 @@ export function App({ saved }: { saved: Saved }) {
   return (
     <SetupScreen
       initial={match} club={club} players={players} onClub={() => setScreen('club')}
-      onStart={(config, names) => {
+      onStart={(chosen, names) => {
         const real = names.filter((name, i) => name !== t.defaultPlayer(i + 1))
         keepPlayers([...new Set([...real, ...players])].slice(0, 40))
-        change({ config, names, visits: [], draft: [], entry: match?.entry ?? 'total' })
+        change({ ...chosen, names, startedAt: Date.now(), visits: [], draft: [], entry: match?.entry ?? 'total' })
         setScreen('match')
       }}
       onResume={match && match.visits.length + match.draft.length > 0 ? () => setScreen('match') : undefined}

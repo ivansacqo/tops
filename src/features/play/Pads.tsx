@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { useState, type ButtonHTMLAttributes } from 'react'
 import { MISS, type Dart, type Multiplier } from '@/engine/types'
 import { t } from '@/strings'
+import type { PadKey } from './views'
 
 function EraseIcon() {
   return (
@@ -71,6 +72,22 @@ export function DartPad({ canUndo, onDart, onUndo }: { canUndo: boolean; onDart:
       {toggle(3, 'Triple')}
       <Key tone="soft" className="col-span-2" onClick={() => throwDart(MISS)}>{t.miss}</Key>
       <Key tone="soft" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}><HugeiconsIcon icon={ArrowTurnBackwardIcon} /></Key>
+    </div>
+  )
+}
+
+/** Keys for just the fields that matter in the game being played. */
+export function GamePad({ columns, keys, canUndo, onDart, onNext, onUndo }: { columns: number; keys: PadKey[]; canUndo: boolean; onDart: (dart: Dart) => void; onNext: () => void; onUndo: () => void }) {
+  return (
+    <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_minmax(0,18%)] gap-1.5">
+      <div className="grid min-h-0 auto-rows-[minmax(0,1fr)] gap-1.5" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        {keys.map(({ label, dart, tall }) => <Key key={label} style={tall ? { gridRow: `span ${tall}` } : undefined} onClick={() => onDart(dart)}>{label}</Key>)}
+      </div>
+      <div className="grid min-h-0 grid-cols-[1fr_2fr_2fr] gap-1.5">
+        <Key tone="soft" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}><HugeiconsIcon icon={ArrowTurnBackwardIcon} /></Key>
+        <Key tone="soft" onClick={() => onDart(MISS)}>{t.miss}</Key>
+        <Key tone="main" onClick={onNext}>{t.next}</Key>
+      </div>
     </div>
   )
 }

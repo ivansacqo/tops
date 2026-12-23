@@ -1,46 +1,31 @@
-import { Cancel01Icon, MinusSignIcon, PaintBoardIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
+import { Cancel01Icon, PaintBoardIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { useState, type ReactNode } from 'react'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
-import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
-import type { Rule } from '@/engine/types'
-import { DEFAULT_X01, type X01Config } from '@/engine/x01'
 import { Backdrop } from '@/features/club/Backdrop'
 import type { Club } from '@/storage/club'
-import { RULE_LABEL, t } from '@/strings'
+import { DEFAULT_CONFIGS, type Chosen, type Configs, type GameId } from '@/storage/match'
+import { gameName, t } from '@/strings'
+import { square } from './fields'
+import { SETTINGS } from './settings'
 
-const STARTS = ['301', '501', '701', '1001']
-const RULES = (['single', 'double', 'master'] as Rule[]).map((value) => ({ value, label: RULE_LABEL[value] }))
-const square = 'grid size-12 shrink-0 place-items-center rounded-lg bg-key text-ink pressable disabled:opacity-35'
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><span className="text-lg font-medium">{label}</span>{children}</div>
-}
-function Stepper({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (value: number) => void }) {
-  return (
-    <Row label={label}>
-      <div className="flex items-center gap-2">
-        <button type="button" className={square} aria-label={t.less(label)} disabled={value <= 1} onClick={() => onChange(value - 1)}><HugeiconsIcon icon={MinusSignIcon} /></button>
-        <output className="w-10 text-center font-score text-3xl font-bold tabular-nums">{value}</output>
-        <button type="button" className={square} aria-label={t.more(label)} disabled={value >= max} onClick={() => onChange(value + 1)}><HugeiconsIcon icon={PlusSignIcon} /></button>
-      </div>
-    </Row>
-  )
-}
+const GAMES = Object.keys(DEFAULT_CONFIGS) as GameId[]
 
 export function SetupScreen({ initial, club, players, onStart, onResume, onClub }: {
   club: Club
   players: string[]
   onClub: () => void
-  initial?: { config: X01Config; names: string[] }
-  onStart: (config: X01Config, names: string[]) => void
+  initial?: Chosen & { names: string[] }
+  onStart: (chosen: Chosen, names: string[]) => void
   onResume?: () => void
 }) {
-  const [config, setConfig] = useState(initial?.config ?? DEFAULT_X01)
+  const [game, setGame] = useState<GameId>(initial?.game ?? 'x01')
+  const [configs, setConfigs] = useState<Configs>({ ...DEFAULT_CONFIGS, ...(initial && { [initial.game]: initial.config }) })
   const [names, setNames] = useState(initial?.names ?? ['', ''])
-  const [custom, setCustom] = useState(!STARTS.includes(String(config.start)))
-  const set = (change: Partial<X01Config>) => setConfig({ ...config, ...change })
-  const valid = Number.isInteger(config.start) && config.start >= 101 && config.start <= 1001
+  const { x01 } = configs
+  const valid = game !== 'x01' || (Number.isInteger(x01.start) && x01.start >= 101 && x01.start <= 1001)
+  // The game and its settings share the key, which TypeScript cannot follow through the lookup.
+  const Settings = SETTINGS[game] as (props: { config: Configs[GameId]; set: (change: Partial<Configs[GameId]>) => void }) => ReactNode
   const finalNames = names.map((name, i) => name.trim() || t.defaultPlayer(i + 1))
   const clash = new Set(finalNames.map((name) => name.toLocaleLowerCase('hr'))).size < finalNames.length
   const spare = players.filter((name) => !names.some((used) => used.trim() === name))
@@ -51,7 +36,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
 
   return (
     <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[minmax(0,1fr)_auto] landscape:grid-rows-[auto_minmax(0,1fr)]"
-      onSubmit={(event) => { event.preventDefault(); if (valid && !clash) onStart(config, finalNames) }}>
+      onSubmit={(event) => { event.preventDefault(); if (valid && !clash) onStart({ game, config: configs[game] } as Chosen, finalNames) }}>
       <Backdrop club={club} />
       <header className="flex min-w-0 items-center gap-3 pl-2">
         {club.logo && <img src={club.logo} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />}
@@ -60,22 +45,13 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub 
       </header>
       <div className="relative grid min-h-0 content-start gap-3 overflow-y-auto landscape:col-span-2 landscape:row-start-2 landscape:grid-cols-2">
         <section className="flex flex-col gap-4 rounded-xl bg-panel p-4">
-          <Row label={t.start}>
-            <GlassTabs aria-label={t.start} highlightClassName="bg-ink/25" value={custom ? 'other' : String(config.start)}
-              onValueChange={(value) => { setCustom(value === 'other'); if (value !== 'other') set({ start: Number(value) }) }}
-              options={[...STARTS.map((value) => ({ value, label: value })), { value: 'other', label: t.other }]} />
-          </Row>
-          {custom && (
-            <label className="flex items-center justify-between gap-4 text-base">
-              {t.otherStart}
-              <input type="number" inputMode="numeric" min={101} max={1001} required value={config.start || ''} onChange={(event) => set({ start: Number(event.target.value) })}
-                className="h-12 w-28 shrink-0 rounded-lg bg-page px-3 text-right font-score text-3xl font-bold" />
-            </label>
-          )}
-          <Row label={t.in}><GlassTabs aria-label={t.in} highlightClassName="bg-ink/25" value={config.in} onValueChange={(value) => set({ in: value })} options={RULES} /></Row>
-          <Row label={t.out}><GlassTabs aria-label={t.out} highlightClassName="bg-ink/25" value={config.out} onValueChange={(value) => set({ out: value })} options={RULES} /></Row>
-          <Stepper label={config.sets > 1 ? t.legs : t.legsOnly} value={config.legs} max={15} onChange={(legs) => set({ legs })} />
-          <Stepper label={t.sets} value={config.sets} max={9} onChange={(sets) => set({ sets })} />
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.game}>
+            {GAMES.map((id) => (
+              <button key={id} type="button" role="radio" aria-checked={game === id} onClick={() => setGame(id)}
+                className={`pressable h-11 rounded-lg px-3.5 text-lg font-bold ${game === id ? 'bg-accent text-accent-ink' : 'bg-key'}`}>{id === 'x01' ? gameName(x01.start, x01.in, x01.out) : t.games[id]}</button>
+            ))}
+          </div>
+          <Settings config={configs[game]} set={(change) => setConfigs({ ...configs, [game]: { ...configs[game], ...change } })} />
         </section>
         <section className="flex flex-col gap-2 self-start rounded-xl bg-panel p-4">
           <h2 className="text-lg font-medium">{t.players}</h2>

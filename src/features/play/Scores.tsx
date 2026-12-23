@@ -1,21 +1,14 @@
-import { dartLabel, type Dart } from '@/engine/types'
+import type { Dart } from '@/engine/types'
 import { average, type X01Config, type X01State } from '@/engine/x01'
 import { t } from '@/strings'
+import { Slots } from './Slots'
 
 interface Props { state: X01State; names: string[]; config: X01Config; /** Remaining of the current player, with the darts entered so far. */ live: number; draft: Dart[]; route: Dart[] | null; notice: string; /** Dart entry keeps its three places on show; totals only show a checkout. */ showSlots: boolean }
 
 export function Scores({ state, names, config, live, draft, route, notice, showSlots }: Props) {
-  // Thrown darts first, then the suggested ones in the places still free.
-  const slots = [0, 1, 2].map((at) => ({ thrown: draft[at], next: route?.[at - draft.length] }))
   const turn = notice
     ? <p className="text-sm leading-tight font-bold text-balance">{notice}</p>
-    : (showSlots || route) && (
-      <p className="flex w-full max-w-72 gap-1.5 font-score text-2xl leading-none font-bold">
-        {slots.map(({ thrown, next }, at) => (
-          <span key={at} className={`grid h-9 min-w-0 flex-1 place-items-center rounded-md ${thrown ? 'bg-accent-ink text-accent' : 'bg-accent-soft'}`}>{thrown ? dartLabel(thrown) : next ? dartLabel(next) : ''}</span>
-        ))}
-      </p>
-    )
+    : (showSlots || route) && <Slots thrown={draft} route={route} />
   const duel = names.length <= 2
   const card = (index: number) => {
     const player = state.players[index]
