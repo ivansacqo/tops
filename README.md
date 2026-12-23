@@ -19,3 +19,5 @@ Za Android treba JDK 21. APK se potpisuje ako u početnoj mapi korisnika postoji
 - `src/features/` ekrani, `src/theme/` teme i logo, `src/storage/` spremanje i sigurnosna kopija.
 - `src/site/` i `index.html` stranica za preuzimanje.
 - `src/components/liquid-glass/` komponente iz [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass), ne uređuju se.
+
+Licence tuđih dijelova su u `public/licenses.txt`.
