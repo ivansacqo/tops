@@ -11,6 +11,7 @@
   --color-ink: var(--ink);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: "Sofia Sans Variable", system-ui, sans-serif;
   --font-score: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
 }
@@ -22,6 +23,8 @@
   --ink: #f4ead0;
   --accent: #d8362f;
   --accent-ink: #ffffff;
+  --accent-soft: #9c2722;
+  --press: 1.4;
 }
 
 @layer base {
@@ -45,6 +48,11 @@
 @utility safe-area {
   padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
     max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+}
+/* A pressed key gets lighter on a dark theme and darker on a light one. */
+@utility pressable {
+  transition: filter 75ms;
+  &:active { filter: brightness(var(--press)); }
 }
 @utility score-digits {
   font-family: var(--font-score);

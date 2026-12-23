@@ -12,7 +12,7 @@ export function Scores({ state, names, config, live, draft, route, notice, showS
     : (showSlots || route) && (
       <p className="flex w-full max-w-72 gap-1.5 font-score text-2xl leading-none font-bold">
         {slots.map(({ thrown, next }, at) => (
-          <span key={at} className={`grid h-9 min-w-0 flex-1 place-items-center rounded-md ${thrown ? 'bg-accent-ink text-accent' : 'bg-page/30'}`}>{thrown ? dartLabel(thrown) : next ? dartLabel(next) : ''}</span>
+          <span key={at} className={`grid h-9 min-w-0 flex-1 place-items-center rounded-md ${thrown ? 'bg-accent-ink text-accent' : 'bg-accent-soft'}`}>{thrown ? dartLabel(thrown) : next ? dartLabel(next) : ''}</span>
         ))}
       </p>
     )

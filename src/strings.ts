@@ -2,7 +2,34 @@ import type { Rule } from './engine/types'
 
 export const RULE_LABEL: Record<Rule, string> = { single: 'Single', double: 'Double', master: 'Master' }
 
+/** The names players use on the board: 501 DO, 501 DI DO. */
+export const gameName = (start: number, inRule: Rule, out: Rule) =>
+  [start, inRule === 'single' ? '' : `${inRule[0].toUpperCase()}I`, `${out[0].toUpperCase()}O`].filter(Boolean).join(' ')
+
 export const t = {
+  welcome: 'Dobro došli u Tops',
+  clubAndLook: 'Klub i izgled',
+  clubName: 'Ime kluba',
+  clubLogo: 'Logo kluba',
+  addLogo: 'Dodaj logo',
+  changeLogo: 'Promijeni logo',
+  removeLogo: 'Ukloni logo',
+  badLogo: 'Ova se slika ne može otvoriti. Odaberi PNG, JPG ili SVG.',
+  preview: 'Pregled kartica s rezultatom',
+  theme: 'Tema',
+  mainColour: 'Boja igrača na potezu',
+  fromTheme: 'Iz teme',
+  fromLogo: 'Iz loga',
+  ownColour: 'Vlastita',
+  backdrop: 'Pozadina',
+  plain: 'Bez slike',
+  board: 'Ploča',
+  logo: 'Logo',
+  savedPlayers: 'Spremljeni igrači',
+  skip: 'Preskoči',
+  cancel: 'Odustani',
+  save: 'Spremi',
+  sameName: 'Dva igrača imaju isto ime. Promijeni jedno.',
   players: 'Igrači',
   addPlayer: 'Dodaj igrača',
   removePlayer: (name: string) => `Ukloni: ${name}`,

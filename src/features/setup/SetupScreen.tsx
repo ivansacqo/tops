@@ -1,15 +1,17 @@
-import { Cancel01Icon, MinusSignIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
+import { Cancel01Icon, MinusSignIcon, PaintBoardIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { useState, type ReactNode } from 'react'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 import type { Rule } from '@/engine/types'
 import { DEFAULT_X01, type X01Config } from '@/engine/x01'
+import { Backdrop } from '@/features/club/Backdrop'
+import type { Club } from '@/storage/club'
 import { RULE_LABEL, t } from '@/strings'
 
 const STARTS = ['301', '501', '701', '1001']
 const RULES = (['single', 'double', 'master'] as Rule[]).map((value) => ({ value, label: RULE_LABEL[value] }))
-const square = 'grid size-12 shrink-0 place-items-center rounded-lg bg-key text-ink active:brightness-140 disabled:opacity-35'
+const square = 'grid size-12 shrink-0 place-items-center rounded-lg bg-key text-ink pressable disabled:opacity-35'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><span className="text-lg font-medium">{label}</span>{children}</div>
@@ -26,7 +28,10 @@ function Stepper({ label, value, max, onChange }: { label: string; value: number
   )
 }
 
-export function SetupScreen({ initial, onStart, onResume }: {
+export function SetupScreen({ initial, club, players, onStart, onResume, onClub }: {
+  club: Club
+  players: string[]
+  onClub: () => void
   initial?: { config: X01Config; names: string[] }
   onStart: (config: X01Config, names: string[]) => void
   onResume?: () => void
@@ -36,11 +41,23 @@ export function SetupScreen({ initial, onStart, onResume }: {
   const [custom, setCustom] = useState(!STARTS.includes(String(config.start)))
   const set = (change: Partial<X01Config>) => setConfig({ ...config, ...change })
   const valid = Number.isInteger(config.start) && config.start >= 101 && config.start <= 1001
+  const finalNames = names.map((name, i) => name.trim() || t.defaultPlayer(i + 1))
+  const clash = new Set(finalNames.map((name) => name.toLocaleLowerCase('hr'))).size < finalNames.length
+  const spare = players.filter((name) => !names.some((used) => used.trim() === name))
+  const addSaved = (name: string) => {
+    const free = names.findIndex((used) => !used.trim())
+    setNames(free < 0 ? [...names, name] : names.map((used, i) => (i === free ? name : used)))
+  }
 
   return (
-    <form className="safe-area mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[auto_1fr] landscape:grid-rows-[auto_minmax(0,1fr)]"
-      onSubmit={(event) => { event.preventDefault(); if (valid) onStart(config, names.map((name, i) => name.trim() || t.defaultPlayer(i + 1))) }}>
-      <h1 className="score-digits px-2 pt-3 text-5xl landscape:self-center landscape:pt-0">Tops</h1>
+    <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[minmax(0,1fr)_auto] landscape:grid-rows-[auto_minmax(0,1fr)]"
+      onSubmit={(event) => { event.preventDefault(); if (valid && !clash) onStart(config, finalNames) }}>
+      <Backdrop club={club} />
+      <header className="flex min-w-0 items-center gap-3 pl-2">
+        {club.logo && <img src={club.logo} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />}
+        <h1 className="min-w-0 flex-1 truncate py-2 font-score text-4xl leading-none font-bold">{club.name || 'Tops'}</h1>
+        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.clubAndLook} onClick={onClub} icon={<HugeiconsIcon icon={PaintBoardIcon} />} />
+      </header>
       <div className="relative grid min-h-0 content-start gap-3 overflow-y-auto landscape:col-span-2 landscape:row-start-2 landscape:grid-cols-2">
         <section className="flex flex-col gap-4 rounded-xl bg-panel p-4">
           <Row label={t.start}>
@@ -72,12 +89,18 @@ export function SetupScreen({ initial, onStart, onResume }: {
               )}
             </div>
           ))}
-          {names.length < 8 && <button type="button" className="h-12 rounded-lg bg-key text-lg font-semibold active:brightness-140" onClick={() => setNames([...names, ''])}>{t.addPlayer}</button>}
+          {clash && <p role="alert" className="text-base font-semibold">{t.sameName}</p>}
+          {spare.length > 0 && (names.length < 8 || names.some((name) => !name.trim())) && (
+            <div className="flex flex-wrap gap-2 py-1" role="group" aria-label={t.savedPlayers}>
+              {spare.map((name) => <button key={name} type="button" onClick={() => addSaved(name)} className="pressable h-11 rounded-full bg-key px-4 text-base font-semibold">{name}</button>)}
+            </div>
+          )}
+          {names.length < 8 && <button type="button" className="h-12 rounded-lg bg-key text-lg font-semibold pressable" onClick={() => setNames([...names, ''])}>{t.addPlayer}</button>}
         </section>
       </div>
       <div className="flex flex-wrap justify-end gap-2 landscape:col-start-2 landscape:row-start-1">
         {onResume && <GlassButton size="lg" material="tinted" className="flex-1 bg-panel text-ink landscape:flex-none" onClick={onResume}>{t.resume}</GlassButton>}
-        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none" disabled={!valid}>{t.play}</GlassButton>
+        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none" disabled={!valid || clash}>{t.play}</GlassButton>
       </div>
     </form>
   )

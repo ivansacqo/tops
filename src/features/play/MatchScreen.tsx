@@ -8,14 +8,14 @@ import { suggestCheckout } from '@/engine/checkout'
 import type { Dart } from '@/engine/types'
 import { average, checkTotal, playDarts, replay, type Visit } from '@/engine/x01'
 import type { Match } from '@/storage/match'
-import { t } from '@/strings'
+import { gameName, t } from '@/strings'
 import { DartPad, TotalPad } from './Pads'
 import { Scores } from './Scores'
 import { useWakeLock } from './useWakeLock'
 
-interface Props { match: Match; onChange: (match: Match) => void; onLeave: () => void; onFinish: () => void }
+interface Props { match: Match; logo?: string; onChange: (match: Match) => void; onLeave: () => void; onFinish: () => void }
 
-export function MatchScreen({ match, onChange, onLeave, onFinish }: Props) {
+export function MatchScreen({ match, logo, onChange, onLeave, onFinish }: Props) {
   const { config, names, visits, draft, entry } = match
   const [typed, setTyped] = useState('')
   const [notice, setNotice] = useState('')
@@ -62,8 +62,9 @@ export function MatchScreen({ match, onChange, onLeave, onFinish }: Props) {
     <main className="safe-area grid h-dvh grid-rows-[auto_minmax(0,1fr)_minmax(0,1.3fr)] gap-2 landscape:grid-cols-[minmax(0,1.35fr)_minmax(19rem,1fr)] landscape:grid-rows-[auto_minmax(0,1fr)]">
       <header className="flex items-center justify-between gap-2 landscape:col-span-2">
         <GlassButton material="tinted" className="w-10 bg-panel !px-0 text-ink" aria-label={t.leave} onClick={onLeave} icon={<HugeiconsIcon icon={ArrowLeft01Icon} />} />
-        <h1 className="truncate font-score text-2xl font-bold">
-          {config.start} {t.out.toLowerCase()} {config.out}
+        <h1 className="flex min-w-0 items-center gap-2 font-score text-2xl font-bold whitespace-nowrap">
+          {logo && <img src={logo} alt="" className="size-10 shrink-0 object-contain" />}
+          {gameName(config.start, config.in, config.out)}
         </h1>
         <GlassTabs aria-label={t.entry} value={entry} onValueChange={(value) => { type(''); onChange({ ...match, entry: value, draft: [] }) }}
           highlightClassName="bg-ink/25"

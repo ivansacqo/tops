@@ -17,7 +17,7 @@ function Key({ className = '', tone = 'key', ...rest }: ButtonHTMLAttributes<HTM
   const tones = { key: 'bg-key text-ink', soft: 'bg-panel text-ink', main: 'bg-ink text-page', on: 'bg-accent text-accent-ink' }
   return (
     <button type="button"
-      className={`grid min-h-0 min-w-0 place-items-center rounded-lg font-score text-[1.75rem] leading-none font-bold tabular-nums transition-[filter] duration-75 active:brightness-140 disabled:opacity-35 ${tones[tone]} ${className}`}
+      className={`grid min-h-0 min-w-0 place-items-center rounded-lg font-score text-[1.75rem] leading-none font-bold tabular-nums pressable disabled:opacity-35 ${tones[tone]} ${className}`}
       {...rest} />
   )
 }
