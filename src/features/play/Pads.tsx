@@ -1,0 +1,69 @@
+import { ArrowTurnBackwardIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { useState, type ButtonHTMLAttributes } from 'react'
+import { MISS, type Dart, type Multiplier } from '@/engine/types'
+import { t } from '@/strings'
+
+function EraseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7zM11.5 9.5l5 5M16.5 9.5l-5 5" />
+    </svg>
+  )
+}
+
+// Plain buttons on purpose: they answer the press at once and stay readable at arm's length.
+function Key({ className = '', tone = 'key', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'key' | 'soft' | 'main' | 'on' }) {
+  const tones = { key: 'bg-key text-ink', soft: 'bg-panel text-ink', main: 'bg-ink text-page', on: 'bg-accent text-accent-ink' }
+  return (
+    <button type="button"
+      className={`grid min-h-0 min-w-0 place-items-center rounded-lg font-score text-[1.75rem] leading-none font-bold tabular-nums transition-[filter] duration-75 active:brightness-140 disabled:opacity-35 ${tones[tone]} ${className}`}
+      {...rest} />
+  )
+}
+
+interface TotalPadProps { typed: string; canUndo: boolean; onType: (typed: string) => void; onTotal: (total: number) => void; onBust: () => void; onUndo: () => void }
+
+export function TotalPad({ typed, canUndo, onType, onTotal, onBust, onUndo }: TotalPadProps) {
+  const digit = (n: number) => (
+    <Key key={n} className="text-[2.25rem]" onClick={() => typed.length < 3 && onType(String(Number(typed + n)))}>{n}</Key>
+  )
+  const quick = (n: number) => <Key key={`q${n}`} tone="soft" onClick={() => onTotal(n)}>{n}</Key>
+  return (
+    <div className="grid min-h-0 grid-cols-5 grid-rows-4 gap-1.5">
+      {quick(45)}{[1, 2, 3].map(digit)}{quick(100)}
+      {quick(60)}{[4, 5, 6].map(digit)}{quick(140)}
+      {quick(85)}{[7, 8, 9].map(digit)}{quick(180)}
+      {typed
+        ? <Key tone="soft" aria-label={t.erase} onClick={() => onType(typed.slice(0, -1))}><EraseIcon /></Key>
+        : <Key tone="soft" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}><HugeiconsIcon icon={ArrowTurnBackwardIcon} /></Key>}
+      <Key tone="soft" onClick={onBust}>{t.bust}</Key>
+      {digit(0)}
+      <Key tone="main" className="col-span-2" disabled={!typed} onClick={() => onTotal(Number(typed))}>{t.confirm}</Key>
+    </div>
+  )
+}
+
+export function DartPad({ canUndo, onDart, onUndo }: { canUndo: boolean; onDart: (dart: Dart) => void; onUndo: () => void }) {
+  const [multiplier, setMultiplier] = useState<Multiplier>(1)
+  const throwDart = (dart: Dart) => {
+    onDart(dart)
+    setMultiplier(1)
+  }
+  const toggle = (value: Multiplier, label: string) => (
+    <Key tone={multiplier === value ? 'on' : 'soft'} className="col-span-2" aria-pressed={multiplier === value}
+      onClick={() => setMultiplier(multiplier === value ? 1 : value)}>{label}</Key>
+  )
+  return (
+    <div className="grid min-h-0 grid-cols-7 grid-rows-4 gap-1.5">
+      {Array.from({ length: 20 }, (_, i) => i + 1).map((segment) => (
+        <Key key={segment} onClick={() => throwDart({ segment, multiplier })}>{['', '', 'D', 'T'][multiplier] + segment}</Key>
+      ))}
+      <Key disabled={multiplier === 3} onClick={() => throwDart({ segment: 25, multiplier })}>{multiplier === 2 ? 'Bull' : '25'}</Key>
+      {toggle(2, 'Double')}
+      {toggle(3, 'Triple')}
+      <Key tone="soft" className="col-span-2" onClick={() => throwDart(MISS)}>{t.miss}</Key>
+      <Key tone="soft" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}><HugeiconsIcon icon={ArrowTurnBackwardIcon} /></Key>
+    </div>
+  )
+}

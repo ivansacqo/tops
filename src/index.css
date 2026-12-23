@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/sofia-sans-extra-condensed";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-key: var(--key);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: "Sofia Sans Variable", system-ui, sans-serif;
+  --font-score: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+}
+
+:root {
+  --page: #0c2a22;
+  --panel: #143b30;
+  --key: #1d4c3f;
+  --ink: #f4ead0;
+  --accent: #d8362f;
+  --accent-ink: #ffffff;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html, body { overflow: hidden; }
+  /* A tablet stands further away than a phone in the hand. */
+  @media (min-width: 700px) and (min-height: 700px) { html { font-size: 20px; } }
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { touch-action: manipulation; user-select: none; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+}
+
+/* Insets keep controls clear of the camera cut-out and the gesture bar. */
+@utility safe-area {
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+}
+@utility score-digits {
+  font-family: var(--font-score);
+  font-variant-numeric: proportional-nums lining-nums;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+}
