@@ -5,9 +5,10 @@ import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 import type { Backdrop as BackdropKind, Club } from '@/storage/club'
 import { t } from '@/strings'
-import { readLogo } from '@/theme/logo'
+import { openPicture, type Picture } from '@/theme/logo'
 import { applyTheme, standOut, THEMES, type ThemeId } from '@/theme/themes'
 import { Backdrop } from './Backdrop'
+import { CropDialog } from './CropDialog'
 
 interface Props {
   club: Club
@@ -22,6 +23,7 @@ interface Props {
 export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }: Props) {
   const [draft, setDraft] = useState(club)
   const [problem, setProblem] = useState('')
+  const [picture, setPicture] = useState<Picture | null>(null)
   const set = (change: Partial<Club>) => setDraft((old) => ({ ...old, ...change }))
   const theme = THEMES[draft.theme]
 
@@ -33,12 +35,15 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
     event.target.value = ''
     if (!file) return
     try {
-      const { logo, colour } = await readLogo(file)
-      set({ logo, logoColour: colour })
+      setPicture(await openPicture(file))
       setProblem('')
     } catch {
       setProblem(t.badLogo)
     }
+  }
+  const closePicture = () => {
+    if (picture) URL.revokeObjectURL(picture.image.src)
+    setPicture(null)
   }
   const removeLogo = () => set({ logo: undefined, logoColour: undefined, backdrop: draft.backdrop === 'logo' ? 'board' : draft.backdrop })
 
@@ -50,6 +55,7 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
   )
 
   return (
+    <>
     <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[1fr_auto] landscape:grid-rows-[auto_minmax(0,1fr)]"
       onSubmit={(event) => { event.preventDefault(); onSave({ ...draft, name: draft.name.trim() }) }}>
       <Backdrop club={draft} />
@@ -59,7 +65,7 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
           <div className="flex items-center gap-4">
             <label className="pressable grid size-24 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl bg-key text-center text-base leading-tight font-semibold focus-within:outline-3 focus-within:outline-ink">
               {draft.logo ? <img src={draft.logo} alt={t.clubLogo} className="size-full object-contain p-1.5" /> : t.addLogo}
-              <input type="file" accept="image/*" aria-label={draft.logo ? t.changeLogo : t.addLogo} onChange={pickLogo} className="sr-only" />
+              <input id="logo-file" type="file" accept="image/*" aria-label={draft.logo ? t.changeLogo : t.addLogo} onChange={pickLogo} className="sr-only" />
             </label>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <label className="flex flex-col gap-1 text-lg font-medium">
@@ -67,8 +73,11 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
                 <input value={draft.name} maxLength={40} autoComplete="organization" enterKeyHint="done" onChange={(event) => set({ name: event.target.value })}
                   className="h-12 w-full rounded-lg bg-page px-3 text-lg font-semibold" />
               </label>
-              {draft.logo && <button type="button" onClick={removeLogo} className="h-10 self-start text-base font-semibold underline underline-offset-4">{t.removeLogo}</button>}
             </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <label htmlFor="logo-file" className="pressable grid h-12 flex-1 cursor-pointer place-items-center rounded-lg bg-key px-4 text-base font-semibold whitespace-nowrap">{t.pickPhoto}</label>
+            {draft.logo && <button type="button" onClick={removeLogo} className="pressable h-12 rounded-lg bg-key px-4 text-base font-semibold whitespace-nowrap">{t.removeLogo}</button>}
           </div>
           <p role="alert" className="text-base font-semibold empty:hidden">{problem}</p>
 
@@ -133,5 +142,14 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
         <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none">{t.save}</GlassButton>
       </div>
     </form>
+    {picture && (
+      <CropDialog picture={picture} onCancel={closePicture}
+        onUse={({ logo, colour }) => {
+          // A club colour taken from the old logo follows the new one.
+          set({ logo, logoColour: colour, accent: draft.accent && draft.accent === draft.logoColour ? colour : draft.accent })
+          closePicture()
+        }} />
+    )}
+    </>
   )
 }
