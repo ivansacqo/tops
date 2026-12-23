@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The double 20 and its bed, read as a T. The same drawing as public/icon.svg, inside the safe zone. -->
+<!-- The board with the double 20 lit, as in public/icon.svg, inside the safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="840" android:viewportHeight="840">
-    <group android:translateX="420" android:translateY="664">
-        <path android:fillColor="#D8362F" android:pathData="M-184,-368A411,411 0,0 1,184 -368L150,-300A335,335 0,0 0,-150 -300Z" />
-        <path android:fillColor="#F4EAD0" android:pathData="M-59,-304A310,310 0,0 1,59 -304L19,-98A100,100 0,0 0,-19 -98Z" />
-    </group>
+    android:width="108dp" android:height="108dp" android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:fillColor="#0C2A22" android:strokeColor="#F4EAD0" android:strokeWidth="20.15" android:pathData="M212.07,512a299.93,299.93 0,1 1,599.86 0a299.93,299.93 0,1 1,-599.86 0Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M639.37 262.03A280.55 280.55 0 0 1 710.38 313.62L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M761.97 384.63A280.55 280.55 0 0 1 789.10 468.11L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M789.10 555.89A280.55 280.55 0 0 1 761.97 639.37L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M710.38 710.38A280.55 280.55 0 0 1 639.37 761.97L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M555.89 789.10A280.55 280.55 0 0 1 468.11 789.10L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M384.63 761.97A280.55 280.55 0 0 1 313.62 710.38L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M262.03 639.37A280.55 280.55 0 0 1 234.90 555.89L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M234.90 468.11A280.55 280.55 0 0 1 262.03 384.63L512 512Z" />
+    <path android:fillColor="#2B5F4E" android:pathData="M313.62 313.62A280.55 280.55 0 0 1 384.63 262.03L512 512Z" />
+    <path android:fillColor="#0C2A22" android:pathData="M456.93 205.92A311.00 311.00 0 0 1 567.07 205.92L512 512Z" />
+    <path android:fillColor="#F4EAD0" android:pathData="M474.90 277.77A237.15 237.15 0 0 1 549.10 277.77L512 512Z" />
+    <path android:fillColor="#D8362F" android:pathData="M463.51 205.82A310.00 310.00 0 0 1 560.49 205.82L550.80 267.05A248.00 248.00 0 0 0 473.20 267.05Z" />
+    <path android:fillColor="#0C2A22" android:pathData="M473.25,512a38.75,38.75 0,1 1,77.50 0a38.75,38.75 0,1 1,-77.50 0Z" />
+    <path android:fillColor="#F4EAD0" android:pathData="M485.65,512a26.35,26.35 0,1 1,52.70 0a26.35,26.35 0,1 1,-52.70 0Z" />
 </vector>

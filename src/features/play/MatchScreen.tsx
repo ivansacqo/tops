@@ -13,7 +13,7 @@ import { Scores } from './Scores'
 import { useWakeLock } from './useWakeLock'
 import { x01Rows } from './x01Rows'
 
-interface Props { match: X01Match; logo?: string; onChange: (match: X01Match) => void; onLeave: () => void; onFinish: () => void }
+interface Props { match: X01Match; logo: string; onChange: (match: X01Match) => void; onLeave: () => void; onFinish: () => void }
 
 export function MatchScreen({ match, logo, onChange, onLeave, onFinish }: Props) {
   const { config, names, visits, draft, entry } = match

@@ -3,7 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { useState, type ReactNode } from 'react'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { Backdrop } from '@/features/club/Backdrop'
-import type { Club } from '@/storage/club'
+import { logoOf, type Club } from '@/storage/club'
 import { DEFAULT_CONFIGS, type Chosen, type Configs, type GameId } from '@/storage/match'
 import { gameName, t } from '@/strings'
 import { square } from './fields'
@@ -41,7 +41,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub,
       onSubmit={(event) => { event.preventDefault(); if (valid && !clash && !alone) onStart({ game, config: configs[game] } as Chosen, finalNames) }}>
       <Backdrop club={club} />
       <header className="flex min-w-0 items-center gap-3 pl-2">
-        {club.logo && <img src={club.logo} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />}
+        <img src={logoOf(club)} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />
         <h1 className="min-w-0 flex-1 truncate py-2 font-score text-4xl leading-none font-bold">{club.name || 'Tops'}</h1>
         <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.history} onClick={onHistory} icon={<HugeiconsIcon icon={ChartHistogramIcon} />} />
         <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.clubAndLook} onClick={onClub} icon={<HugeiconsIcon icon={PaintBoardIcon} />} />

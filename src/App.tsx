@@ -6,7 +6,7 @@ import { SetupScreen } from '@/features/setup/SetupScreen'
 import { HistoryScreen } from '@/features/history/HistoryScreen'
 import { mergeHistory } from '@/storage/backup'
 import { onBackButton } from '@/platform'
-import { DEFAULT_CLUB, saveClub, savePlayers, type Club } from '@/storage/club'
+import { DEFAULT_CLUB, logoOf, saveClub, savePlayers, type Club } from '@/storage/club'
 import { clearMatch, saveHistory, saveMatch, type Finished, type Match } from '@/storage/match'
 import { t } from '@/strings'
 import { applyTheme } from '@/theme/apply'
@@ -44,7 +44,7 @@ export function App({ saved }: { saved: Saved }) {
 
   if (screen === 'match' && match) {
     const common = {
-      logo: club.logo, onChange: change, onLeave: () => setScreen('setup'),
+      logo: logoOf(club), onChange: change, onLeave: () => setScreen('setup'),
       onFinish: () => { keepHistory([{ ...match, finishedAt: Date.now() }, ...history]); void clearMatch(); setMatch({ ...match, visits: [], draft: [] }); setScreen('setup') },
     }
     return match.game === 'x01' ? <MatchScreen match={match} {...common} /> : <GameScreen match={match} {...common} />

@@ -8,7 +8,7 @@ import { ResultDialog } from './ResultDialog'
 import { useWakeLock } from './useWakeLock'
 import { VIEWS, type View } from './views'
 
-interface Props { match: GameMatch; logo?: string; onChange: (match: GameMatch) => void; onLeave: () => void; onFinish: () => void }
+interface Props { match: GameMatch; logo: string; onChange: (match: GameMatch) => void; onLeave: () => void; onFinish: () => void }
 
 /** Every game entered dart by dart. X01 has its own screen, as it also takes totals. */
 export function GameScreen({ match, logo, onChange, onLeave, onFinish }: Props) {

@@ -18,3 +18,6 @@ export const loadClub = () => get<Club>('club')
 export const saveClub = (club: Club) => set('club', club)
 export const loadPlayers = async () => (await get<string[]>('players')) ?? []
 export const savePlayers = (names: string[]) => set('players', names)
+
+/** The logo of the club always comes first. Tops shows its own only where there is none. */
+export const logoOf = (club: Club) => club.logo ?? '/icon.svg'
