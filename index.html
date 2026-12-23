@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0C2A22" />
+    <meta name="description" content="Pikado brojač bez reklama za 501, Cricket i još pet igara. Za Android i preglednik, uspravno i vodoravno." />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Tops: pikado brojač bez reklama</title>
+    <link rel="stylesheet" href="/src/site/site.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="44" height="44" />Tops</a>
+      <a class="quiet" href="/app/">Otvori aplikaciju</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <h1>Pikado brojač bez reklama</h1>
+          <p>Upiši bacanje, a Tops računa ostatak i predlaže zatvaranje. Ne traži račun, a na mobitelu radi i bez interneta.</p>
+          <div class="actions">
+            <a class="button main" href="https://github.com/ivansacqo/tops/releases/latest/download/tops.apk">Preuzmi za Android</a>
+            <a class="button" href="/app/">Igraj u pregledniku</a>
+          </div>
+          <p class="small">Android pri instalaciji pokazuje upozorenje jer aplikacija nije iz Trgovine Play. <a href="#instalacija">Kako instalirati</a></p>
+        </div>
+
+        <div class="demo">
+          <svg id="board" viewBox="-215 -215 430 430" role="img" aria-label="Pikado ploča. Dodirni polje i baci strelicu."></svg>
+          <div class="card" aria-live="polite">
+            <p id="state">Zatvori 170</p>
+            <output id="score">170</output>
+            <p id="slots" class="slots"></p>
+            <button type="button" id="throw">Baci prijedlog</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screens">
+        <div class="words">
+          <h2>Rezultat se čita s crte</h2>
+          <p>Ostatak je najveća stvar na ekranu, a boja kartice pokazuje tko baca. Cijela tipkovnica stane na ekran, uspravno i vodoravno.</p>
+          <p>Zadano je 501 DO. Upisuješ zbroj ili svaku strelicu, a krivi unos poništavaš jednim dodirom, i kad je leg već gotov.</p>
+        </div>
+        <img class="wide" data-shot="vodoravno" src="/site/ploca-vodoravno.webp" alt="Meč 501 na vodoravnom ekranu: rezultati lijevo, tipkovnica desno" width="1266" height="585" loading="lazy" />
+        <img class="tall" data-shot="uspravno" src="/site/ploca-uspravno.webp" alt="Meč 501 na uspravnom ekranu: rezultati gore, tipkovnica dolje" width="585" height="1266" loading="lazy" />
+      </section>
+
+      <section class="club">
+        <div class="words">
+          <h2>U bojama tvog kluba</h2>
+          <p>Dodaj logo iz fotografija i odaberi temu ili vlastitu boju. Isprobaj temu ovdje, promijenit će se cijela stranica.</p>
+        </div>
+        <div id="themes" class="themes" role="radiogroup" aria-label="Tema"></div>
+      </section>
+
+      <section class="games">
+        <h2>Sedam igara, do osam igrača</h2>
+        <dl>
+          <div><dt>X01</dt><dd>Od 101 do 1001, s ulazom i izlazom na single, double ili master, u legovima i setovima.</dd></div>
+          <div><dt>Cricket</dt><dd>Zatvori 20 do 15 i bull. Standardno bodovanje ili cut-throat.</dd></div>
+          <div><dt>Around the Clock</dt><dd>Brojevi 1 do 20 redom, pa bull. Može i samo na dublove.</dd></div>
+          <div><dt>Shanghai</dt><dd>Svaki krug ima svoj broj. Single, dubl i tripl zajedno odmah pobjeđuju.</dd></div>
+          <div><dt>Killer</dt><dd>Svatko brani svoj broj i oduzima živote drugima.</dd></div>
+          <div><dt>Bob’s 27</dt><dd>Vježba dublova. Promašen dolazak skida bodove.</dd></div>
+          <div><dt>121</dt><dd>Devet strelica za zatvaranje, a cilj raste sa svakim uspjehom.</dd></div>
+        </dl>
+      </section>
+
+      <section class="install" id="instalacija">
+        <h2>Instalacija na Android</h2>
+        <ol>
+          <li><b>Preuzmi tops.apk.</b> Preglednik može upitati želiš li zadržati datoteku. Odaberi da je zadržiš.</li>
+          <li><b>Otvori preuzetu datoteku.</b> Android prvi put traži dopuštenje da preglednik instalira aplikacije. Uključi ga i vrati se natrag.</li>
+          <li><b>Potvrdi instalaciju.</b> Ako se javi Play Protect, znači da aplikacija nije iz Trgovine Play. Otvori više detalja i odaberi instalaciju.</li>
+        </ol>
+        <div class="notes">
+          <p>Na iPhoneu i računalu igraj u pregledniku. Nakon prvog otvaranja radi i bez interneta, a možeš je dodati na početni zaslon.</p>
+          <p>Klub, igrači i mečevi ostaju na tvom uređaju. Na drugi ih prenosiš sigurnosnom kopijom.</p>
+        </div>
+        <div class="actions">
+          <a class="button main" href="https://github.com/ivansacqo/tops/releases/latest/download/tops.apk">Preuzmi za Android</a>
+          <a class="button" href="/app/">Igraj u pregledniku</a>
+        </div>
+      </section>
+    </main>
+    <footer><a href="https://github.com/ivansacqo/tops">Kod aplikacije na GitHubu</a></footer>
+    <script type="module" src="/src/site/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/sofia-sans-extra-condensed";
+
+:root {
+  --page: #0c2a22;
+  --panel: #143b30;
+  --key: #1d4c3f;
+  --ink: #f4ead0;
+  --accent: #d8362f;
+  --accent-ink: #ffffff;
+  --accent-soft: #9c2722;
+  --score: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 1.125rem/1.55 "Sofia Sans Variable", system-ui, sans-serif;
+  transition: background-color 250ms, color 250ms;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
+img { display: block; max-width: 100%; height: auto; }
+
+.top, main > section, footer { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; font: 800 2.25rem/1 var(--score); text-decoration: none; }
+.brand img { border-radius: 0.7rem; }
+
+h1, h2 { font-family: var(--score); font-weight: 800; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(4rem, 10.5vw, 8.75rem); line-height: 0.84; }
+h2 { font-size: clamp(2.75rem, 5.5vw, 4.5rem); line-height: 0.92; }
+.words { display: grid; gap: 1.1rem; align-content: start; }
+.words p, .pitch p { max-width: 34rem; text-wrap: pretty; }
+
+.hero { display: grid; gap: 2.5rem; padding-block: 1.5rem 6rem; }
+.pitch { display: grid; gap: 1.5rem; align-content: center; justify-items: start; }
+.pitch > p { font-size: 1.3rem; line-height: 1.45; }
+.pitch > .small { font-size: 1.05rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button { display: inline-grid; place-items: center; min-height: 3.75rem; padding: 0 1.75rem; border-radius: 999px; background: var(--key); font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.button.main { background: var(--accent); color: var(--accent-ink); }
+.button:hover, #throw:hover { filter: brightness(1.12); }
+
+.demo { display: grid; gap: 1rem; }
+#board { width: 100%; cursor: crosshair; touch-action: manipulation; user-select: none; }
+/* A real board keeps its colours whatever the theme. */
+#board .rim { fill: #101614; }
+#board .dark { fill: #1b211e; }
+#board .light { fill: #ecdfbf; }
+#board .red { fill: #cf3029; }
+#board .green { fill: #1c7f55; }
+#board path, #board circle:not(.rim, .darts *) { stroke: #8d948f; stroke-width: 0.8; }
+#board .number { fill: #f4ead0; font: 700 27px/1 var(--score); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#board .aim { animation: aim 1.3s ease-in-out infinite alternate; }
+@keyframes aim { to { fill: #ffd84d; } }
+#board .darts circle { fill: #ffd84d; stroke: #101614; stroke-width: 2.5; pointer-events: none; }
+
+.card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem 1.25rem; padding: 1rem 1.25rem; border-radius: 1rem; background: var(--accent); color: var(--accent-ink); }
+#state { grid-column: 1 / -1; font-weight: 700; }
+#score { grid-row: span 2; min-width: 2.3ch; font: 700 6.5rem/0.8 var(--score); letter-spacing: -0.02em; text-align: center; }
+.slots { display: flex; gap: 0.4rem; font: 700 1.6rem/1 var(--score); }
+.slots span { flex: 1; display: grid; place-items: center; height: 2.6rem; border-radius: 0.4rem; background: var(--accent-soft); }
+.slots .thrown { background: var(--accent-ink); color: var(--accent); }
+#throw { min-height: 2.9rem; border-radius: 0.5rem; background: var(--ink); color: var(--page); font-weight: 700; }
+
+.screens { display: grid; gap: 2rem; padding-block: 5rem; }
+.screens img { border-radius: 1.1rem; box-shadow: 0 0 0 2px var(--key); }
+.screens .tall { width: min(17rem, 70%); justify-self: center; }
+
+.club { display: grid; gap: 2rem; padding-block: 5rem; }
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.themes button { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr auto; gap: 0.4rem; height: 8.5rem; padding: 0.75rem; border-radius: 0.8rem; text-align: left; font-weight: 700; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent); }
+.themes b { border-radius: 0.35rem; }
+.themes span { grid-column: 1 / -1; }
+.themes [aria-checked="true"] { box-shadow: 0 0 0 4px var(--ink); }
+
+.games { padding-block: 5rem; }
+.games dl { display: grid; margin-top: 2rem; }
+.games dl > div { display: grid; gap: 0.15rem; padding-block: 1rem; border-top: 2px solid var(--key); }
+.games dt { font: 700 2.1rem/1.05 var(--score); }
+
+.install { display: grid; gap: 2rem; padding-block: 5rem; }
+.install ol { display: grid; gap: 1.5rem; padding: 0; list-style: none; counter-reset: step; }
+.install li { counter-increment: step; display: grid; grid-template-columns: 3.25rem 1fr; }
+.install li::before { content: counter(step); grid-row: span 2; font: 800 3.75rem/0.85 var(--score); color: color-mix(in srgb, var(--ink) 55%, var(--page)); }
+.install li b { font-size: 1.25rem; }
+.install li { row-gap: 0.1rem; }
+.notes { display: grid; gap: 1rem; max-width: 40rem; }
+footer { padding-block: 2rem 3rem; }
+
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 3rem; min-height: min(calc(100svh - 5.5rem), 56rem); padding-block: 0 5rem; }
+  /* The board and its card fit a laptop screen together, with every field free to press. */
+  .demo { width: min(100%, 100svh - 19rem); min-width: 24rem; max-width: 38rem; justify-self: center; }
+  .screens { grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 3rem; }
+  .screens .tall { grid-column: 2; grid-row: 1 / 3; width: 100%; align-self: end; }
+  .screens .wide { align-self: end; }
+  .club { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3rem; align-items: center; }
+  .games dl > div { grid-template-columns: 20rem 1fr; align-items: baseline; }
+  .install { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 3rem; }
+  .install ol { grid-row: 1 / 4; grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { transition: none; }
+  #board .aim { animation: none; fill: #ffd84d; }
+}

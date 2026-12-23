@@ -5,3 +5,4 @@ dist
 *.jks
 keystore.properties
 .claude/
+dist-android
