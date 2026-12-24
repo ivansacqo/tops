@@ -27,7 +27,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
 img { display: block; max-width: 100%; height: auto; }
 
-.top, main > section, footer { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+.top, main > section { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
 .top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
 .brand { display: flex; align-items: center; gap: 0.75rem; font: 800 2.25rem/1 var(--score); text-decoration: none; }
 .brand img { border-radius: 0.7rem; }
@@ -92,7 +92,6 @@ h2 { font-size: clamp(2.75rem, 5.5vw, 4.5rem); line-height: 0.92; }
 .install li b { font-size: 1.25rem; }
 .install li { row-gap: 0.1rem; }
 .notes { display: grid; gap: 1rem; max-width: 40rem; }
-footer { padding-block: 2rem 3rem; }
 
 @media (min-width: 60rem) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 3rem; min-height: min(calc(100svh - 5.5rem), 56rem); padding-block: 0 5rem; }

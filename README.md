@@ -1,6 +1,6 @@
 # Tops
 
-Pikado brojač bez reklama za Android i preglednik. X01, Cricket, Around the Clock, Shanghai, Killer, Bob's 27 i 121, za jednog do osam igrača, uspravno i vodoravno. Podaci ostaju na uređaju.
+Pikado brojač za Android i preglednik. X01, Cricket, Around the Clock, Shanghai, Killer, Bob's 27 i 121, za jednog do osam igrača, uspravno i vodoravno. Podaci ostaju na uređaju.
 
 ## Razvoj
 

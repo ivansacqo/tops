@@ -22,7 +22,7 @@ const pwa = () => VitePWA({
   registerType: 'prompt',
   injectRegister: 'script-defer',
   manifest: {
-    id: '/app/', name: 'Tops', short_name: 'Tops', description: 'Pikado brojač bez reklama', lang: 'hr',
+    id: '/app/', name: 'Tops', short_name: 'Tops', description: 'Pikado brojač', lang: 'hr',
     start_url: '/app/', scope: '/app/', display: 'standalone', orientation: 'any', background_color: '#0C2A22', theme_color: '#0C2A22',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
