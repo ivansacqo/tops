@@ -67,6 +67,24 @@ export function keepPageInPlace() {
   for (const name of ['resize', 'pageshow']) addEventListener(name, settle)
 }
 
+/** Moves to a new version at once if nothing on the page has been touched yet. Otherwise it waits for the next opening or refresh. */
+export async function takeNewVersion() {
+  if (native || !navigator.serviceWorker?.controller) return
+  // navigator.userActivation would not do: it stays set over a refresh.
+  let touched = false
+  for (const name of ['pointerdown', 'keydown']) addEventListener(name, () => { touched = true }, { capture: true, once: true })
+  const registration = await navigator.serviceWorker.ready
+  const take = () => {
+    if (!registration.waiting || touched) return
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true })
+    registration.waiting.postMessage({ type: 'SKIP_WAITING' })
+  }
+  const watch = () => registration.installing?.addEventListener('statechange', take)
+  take()
+  watch()
+  registration.addEventListener('updatefound', watch)
+}
+
 const PageColour = registerPlugin<{ set: (options: { colour: string }) => Promise<void> }>('PageColour')
 
 /** The clock and the battery stay readable, on the colour of the page. */

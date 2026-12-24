@@ -6,7 +6,10 @@
     <meta name="theme-color" content="#0C2A22" />
     <script>
       // Opened from the iPhone Home Screen, iOS measures a full-bleed page wrong (WebKit bugs 254868, 336512). Inside the safe area it measures right.
-      if (navigator.standalone) document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1'
+      if (navigator.standalone) {
+        document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1'
+        document.documentElement.classList.add('home-screen')
+      }
     </script>
     <script>document.documentElement.style.background = localStorage.getItem('tops-page') || '#0C2A22'</script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />

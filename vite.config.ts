@@ -18,7 +18,7 @@ const appAtRoot = (): Plugin => ({
 })
 
 const pwa = () => VitePWA({
-  // A new version waits until the app is closed, so it never reloads in the middle of a match.
+  // A new version waits for takeNewVersion() or until the app is closed, so it never reloads in the middle of a match.
   registerType: 'prompt',
   injectRegister: 'script-defer',
   manifest: {

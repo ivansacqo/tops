@@ -51,6 +51,12 @@
   padding: max(0.5rem, var(--safe-area-inset-top, env(safe-area-inset-top))) max(0.5rem, var(--safe-area-inset-right, env(safe-area-inset-right)))
     max(0.5rem, var(--safe-area-inset-bottom, env(safe-area-inset-bottom))) max(0.5rem, var(--safe-area-inset-left, env(safe-area-inset-left)));
 }
+/* On the iPhone Home Screen the insets read as zero. iOS still blurs a strip under the clock, and phones without a home button draw a line at the bottom. */
+.home-screen {
+  @media not ((orientation: landscape) and (max-height: 500px)) { --safe-area-inset-top: 32px; }
+  @media (max-aspect-ratio: 11/20) { --safe-area-inset-bottom: 34px; }
+  @media (min-aspect-ratio: 11/6) and (max-height: 500px) { --safe-area-inset-bottom: 21px; }
+}
 /* A pressed key gets lighter on a dark theme and darker on a light one. */
 @utility pressable {
   transition: filter 75ms;
