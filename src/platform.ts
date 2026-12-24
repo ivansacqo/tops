@@ -52,6 +52,21 @@ export function keepScreenOn() {
   }
 }
 
+const TYPING = 'textarea, input:not([type=file], [type=range], [type=color], [type=checkbox], [type=radio])'
+
+/** The page itself never scrolls, only the lists in it. iOS still pushes it up for the keyboard or while turning, and would leave it there. */
+export function keepPageInPlace() {
+  const page = [document.documentElement, document.body]
+  const settle = () => {
+    if (document.activeElement?.matches(TYPING)) return
+    for (const element of page) if (element.scrollTop) element.scrollTop = 0
+  }
+  addEventListener('scroll', (event) => { if (event.target === document || page.includes(event.target as HTMLElement)) settle() }, { capture: true, passive: true })
+  // The focus has moved on only after the event.
+  addEventListener('focusout', () => setTimeout(settle))
+  for (const name of ['resize', 'pageshow']) addEventListener(name, settle)
+}
+
 const PageColour = registerPlugin<{ set: (options: { colour: string }) => Promise<void> }>('PageColour')
 
 /** The clock and the battery stay readable, on the colour of the page. */

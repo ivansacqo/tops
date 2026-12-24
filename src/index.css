@@ -3,6 +3,8 @@
 @import "@fontsource-variable/sofia-sans-extra-condensed";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A tablet or a computer. The glass controls set their text in pixels, so it is enlarged there by hand. */
+@custom-variant roomy (@media (min-width: 700px) and (min-height: 700px));
 
 @theme inline {
   --color-page: var(--page);
@@ -30,8 +32,8 @@
 @layer base {
   html, body, #root { height: 100%; }
   html, body { overflow: hidden; }
-  /* A tablet stands further away than a phone in the hand. */
-  @media (min-width: 700px) and (min-height: 700px) { html { font-size: 20px; } }
+  /* A tablet stands further away than a phone in the hand, and a large window has room to fill. */
+  @media (min-width: 700px) and (min-height: 700px) { html { font-size: clamp(20px, min(1.5vw, 2.6vh), 34px); } }
   * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent; }
   body {
     background: var(--page);

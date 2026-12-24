@@ -27,9 +27,9 @@ export function HistoryScreen({ club, players, history, onBack, onDelete, onRest
     <main className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)] gap-3">
       <Backdrop club={club} />
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.leave} onClick={onBack} icon={<HugeiconsIcon icon={ArrowLeft01Icon} />} />
+        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink roomy:[&_svg]:size-6" aria-label={t.leave} onClick={onBack} icon={<HugeiconsIcon icon={ArrowLeft01Icon} />} />
         <h1 className="flex-1 font-score text-4xl leading-none font-bold">{t.history}</h1>
-        <GlassTabs aria-label={t.history} highlightClassName="bg-ink/25" value={tab} onValueChange={setTab}
+        <GlassTabs aria-label={t.history} className="roomy:[&_button]:text-base" highlightClassName="bg-ink/25" value={tab} onValueChange={setTab}
           options={[{ value: 'matches', label: t.matches }, { value: 'players', label: t.players }, { value: 'backup', label: t.backup }]} />
       </header>
       <div className="relative min-h-0 overflow-y-auto">

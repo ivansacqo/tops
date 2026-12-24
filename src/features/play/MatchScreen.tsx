@@ -61,7 +61,7 @@ export function MatchScreen({ match, logo, onChange, onLeave, onFinish }: Props)
   return (
     <main className="safe-area grid h-dvh grid-rows-[auto_minmax(0,1fr)_minmax(0,1.3fr)] gap-2 landscape:grid-cols-[minmax(0,1.35fr)_minmax(19rem,1fr)] landscape:grid-rows-[auto_minmax(0,1fr)]">
       <PlayHeader title={gameName(config.start, config.in, config.out)} logo={logo} onLeave={onLeave}>
-        <GlassTabs aria-label={t.entry} value={entry} onValueChange={(value) => { type(''); onChange({ ...match, entry: value, draft: [] }) }}
+        <GlassTabs aria-label={t.entry} className="roomy:[&_button]:text-base" value={entry} onValueChange={(value) => { type(''); onChange({ ...match, entry: value, draft: [] }) }}
           highlightClassName="bg-ink/25"
           options={[{ value: 'total', label: t.byTotal }, { value: 'darts', label: t.byDart }]} />
       </PlayHeader>

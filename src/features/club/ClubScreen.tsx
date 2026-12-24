@@ -57,7 +57,7 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
 
   return (
     <>
-    <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[1fr_auto] landscape:grid-rows-[auto_minmax(0,1fr)]"
+    <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[1fr_auto] landscape:grid-rows-[auto_minmax(0,auto)] landscape:content-center"
       onSubmit={(event) => { event.preventDefault(); onSave({ ...draft, name: draft.name.trim() }) }}>
       <Backdrop club={draft} />
       <h1 className="score-digits self-center px-2 pt-3 text-4xl landscape:pt-0">{first ? t.welcome : t.clubAndLook}</h1>
@@ -121,7 +121,7 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-medium">{t.backdrop}</h2>
-            <GlassTabs<BackdropKind> aria-label={t.backdrop} highlightClassName="bg-ink/25" value={draft.backdrop} onValueChange={(backdrop) => set({ backdrop })}
+            <GlassTabs<BackdropKind> aria-label={t.backdrop} className="roomy:[&_button]:text-base" highlightClassName="bg-ink/25" value={draft.backdrop} onValueChange={(backdrop) => set({ backdrop })}
               options={[{ value: 'plain', label: t.plain }, { value: 'board', label: t.board }, ...(draft.logo ? [{ value: 'logo' as const, label: t.logo }] : [])]} />
           </div>
           {players.length > 0 && (
@@ -139,8 +139,8 @@ export function ClubScreen({ club, first, players, onPlayers, onSave, onCancel }
         </section>
       </div>
       <div className="flex justify-end gap-2 landscape:col-start-2 landscape:row-start-1">
-        <GlassButton size="lg" material="tinted" className="flex-1 bg-panel text-ink landscape:flex-none" onClick={onCancel}>{first ? t.skip : t.cancel}</GlassButton>
-        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none">{t.save}</GlassButton>
+        <GlassButton size="lg" material="tinted" className="flex-1 bg-panel text-ink landscape:flex-none roomy:text-lg" onClick={onCancel}>{first ? t.skip : t.cancel}</GlassButton>
+        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none roomy:text-lg">{t.save}</GlassButton>
       </div>
     </form>
     {picture && (

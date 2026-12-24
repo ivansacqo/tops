@@ -37,17 +37,17 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub,
   }
 
   return (
-    <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[minmax(0,1fr)_auto] landscape:grid-rows-[auto_minmax(0,1fr)]"
+    <form className="safe-area relative isolate mx-auto grid h-dvh max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:grid-cols-[minmax(0,1fr)_auto] landscape:grid-rows-[auto_minmax(0,auto)] landscape:content-center"
       onSubmit={(event) => { event.preventDefault(); if (valid && !clash && !alone) onStart({ game, config: configs[game] } as Chosen, finalNames) }}>
       <Backdrop club={club} />
       <header className="flex min-w-0 items-center gap-3 pl-2">
         <img src={logoOf(club)} alt="" className="size-14 shrink-0 object-contain landscape:size-12" />
         <h1 className="min-w-0 flex-1 truncate py-2 font-score text-4xl leading-none font-bold">{club.name || 'Tops'}</h1>
-        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.history} onClick={onHistory} icon={<HugeiconsIcon icon={ChartHistogramIcon} />} />
-        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink" aria-label={t.clubAndLook} onClick={onClub} icon={<HugeiconsIcon icon={PaintBoardIcon} />} />
+        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink roomy:[&_svg]:size-6" aria-label={t.history} onClick={onHistory} icon={<HugeiconsIcon icon={ChartHistogramIcon} />} />
+        <GlassButton size="lg" material="tinted" className="w-12 bg-panel !px-0 text-ink roomy:[&_svg]:size-6" aria-label={t.clubAndLook} onClick={onClub} icon={<HugeiconsIcon icon={PaintBoardIcon} />} />
       </header>
       <div className="relative grid min-h-0 content-start gap-3 overflow-y-auto landscape:col-span-2 landscape:row-start-2 landscape:grid-cols-2">
-        <section className="flex flex-col gap-4 rounded-xl bg-panel p-4">
+        <section className="flex flex-col gap-4 rounded-xl bg-panel p-4 [@media(min-width:900px)_and_(min-height:600px)]:landscape:min-h-[26.5rem]">
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.game}>
             {GAMES.map((id) => (
               <button key={id} type="button" role="radio" aria-checked={game === id} onClick={() => setGame(id)}
@@ -56,7 +56,7 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub,
           </div>
           <Settings names={finalNames} config={configs[game]} set={(change) => setConfigs({ ...configs, [game]: { ...configs[game], ...change } })} />
         </section>
-        <section className="flex flex-col gap-2 self-start rounded-xl bg-panel p-4">
+        <section className="flex flex-col gap-2 self-start rounded-xl landscape:self-stretch bg-panel p-4">
           <h2 className="text-lg font-medium">{t.players}</h2>
           {names.map((name, index) => (
             <div key={index} className="flex gap-2">
@@ -79,8 +79,8 @@ export function SetupScreen({ initial, club, players, onStart, onResume, onClub,
         </section>
       </div>
       <div className="flex flex-wrap justify-end gap-2 landscape:col-start-2 landscape:row-start-1">
-        {onResume && <GlassButton size="lg" material="tinted" className="flex-1 bg-panel text-ink landscape:flex-none" onClick={onResume}>{t.resume}</GlassButton>}
-        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none" disabled={!valid || clash || alone}>{t.play}</GlassButton>
+        {onResume && <GlassButton size="lg" material="tinted" className="flex-1 bg-panel text-ink landscape:flex-none roomy:text-lg" onClick={onResume}>{t.resume}</GlassButton>}
+        <GlassButton type="submit" size="lg" material="tinted" className="flex-1 bg-accent text-accent-ink landscape:flex-none roomy:text-lg" disabled={!valid || clash || alone}>{t.play}</GlassButton>
       </div>
     </form>
   )
